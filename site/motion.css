@@ -59,3 +59,167 @@
   *{scroll-behavior:auto!important;transition:none!important}
 }
 @media print{.packet{display:none}*{animation:none!important}}
+
+
+/* Expressive surfaces + glass navigation.
+   Content remains opaque; translucency is reserved for controls. */
+body {
+  --surface-blue: #edf2ff;
+  --surface-lilac: #f1edfc;
+  --surface-mint: #e6f5ef;
+  --glass-edge: rgba(255,255,255,.94);
+  --spring: cubic-bezier(.22,1.28,.36,1);
+  background:
+    radial-gradient(ellipse 540px 470px at 85% 340px, #e3eaff 0, transparent 100%),
+    radial-gradient(ellipse 400px 380px at 12% 520px, #eef0fc 0, transparent 100%),
+    #fafaf7;
+}
+html {scroll-padding-top: 106px}
+header {
+  position: sticky;
+  top: 12px;
+  z-index: 10;
+  min-height: 66px;
+  height: auto;
+  margin-top: 12px;
+  padding: 8px clamp(14px,2vw,26px);
+  border: 1px solid #e1e5ee;
+  border-top-color: var(--glass-edge);
+  border-bottom-color: #cdd5e6;
+  border-radius: 36px;
+  background: #f8f9fd;
+  box-shadow: 0 12px 30px -18px #1c326c66, inset 0 1px 1px white;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  header {
+    background: linear-gradient(135deg,rgba(255,255,255,.84),rgba(238,243,255,.72));
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    backdrop-filter: blur(22px) saturate(145%);
+  }
+}
+header nav {gap:clamp(10px,1.25vw,18px)}
+header .logo {flex-shrink:0}
+header nav a:not(.outline) {
+  padding:9px 4px;
+  border-radius:24px;
+}
+header nav a:not(.outline):after {display:none}
+header nav a:not(.outline):hover {background:#dfe7fc;color:#193bbd}
+header .outline {
+  flex-shrink:0;
+  border-color:#cbd6ef;
+  border-radius:999px;
+  background:linear-gradient(155deg,#fff,#e6edff);
+  color:#183aad;
+  box-shadow:inset 0 1px 0 white,0 4px 12px #163da512;
+}
+.primary {
+  border-radius:999px;
+  box-shadow:0 5px 14px #244bec25;
+}
+.hero .eyebrow {
+  width:fit-content;
+  padding:8px 15px;
+  border-radius:999px;
+  background:var(--surface-blue);
+  border:1px solid #d8e2ff;
+}
+.hero .eyebrow:before {
+  width:8px;height:8px;border-radius:50%;
+}
+.art {isolation:isolate}
+.art:before {
+  content:"";position:absolute;inset:8% 6%;z-index:-1;
+  border-radius:52% 48% 34% 66% / 42% 43% 57% 58%;
+  background:linear-gradient(145deg,#dbe5ff,#eeeaff 58%,#d8f1e8);
+  box-shadow:inset 0 1px 2px #ffffffb3;
+  opacity:.82;
+}
+#work details {
+  border:1px solid #e1e5f0;
+  border-radius:22px;
+  background:#fff;
+  margin-bottom:12px;
+  padding:0 clamp(16px,2.5vw,30px);
+  box-shadow:0 4px 15px -11px #172d6659;
+}
+#work details:nth-of-type(3n+1) {background:#f1f4ff}
+#work details:nth-of-type(3n+2) {background:#f7f5fd}
+#work details:nth-of-type(3n) {background:#f1f8f5}
+#work details[open] {border-color:#b9c8fa;border-radius:30px 30px 18px 18px}
+#work details:target {border-color:#627ffa}
+#work summary i {
+  border:1px solid #d0dcfe;
+  border-radius:15px;
+  background:#e2eaff;
+  color:#2042c4;
+}
+#work details[open] summary i {background:var(--blue);color:white;border-radius:50%}
+.experiment {
+  border-radius:34px 34px 18px 34px;
+  background:radial-gradient(ellipse at top right,#344c89,transparent 65%),#141e44;
+  border:1px solid #40558d;
+}
+.experiment:nth-child(2) {border-radius:34px 34px 34px 18px}
+.experiment .primary {border-radius:999px}
+.highlights article, .writing-note {
+  border:1px solid #e0e5f1;
+  background:var(--surface-blue);
+  border-radius:24px;
+  padding:22px;
+}
+.highlights article:nth-child(3n+2),.writing-note:nth-child(3n+2) {background:var(--surface-lilac)}
+.highlights article:nth-child(3n),.writing-note:nth-child(3n) {background:var(--surface-mint)}
+.highlights h4 svg {padding:5px;width:38px;height:38px;border-radius:14px;background:#fff9}
+@media(prefers-reduced-motion:no-preference){
+  #work details {transition:border-radius .38s var(--spring),border-color .2s,background-color .2s}
+  #work summary i {transition:border-radius .38s var(--spring),transform .35s var(--spring),background-color .2s,color .2s}
+  .primary,.outline {transition:transform .32s var(--spring),background-color .2s,border-radius .36s var(--spring)}
+  .primary:active,.outline:active {transform:scale(.96);border-radius:16px}
+  @media(hover:hover){
+    #work details:hover {border-color:#b9c8fa}
+    #work summary:hover i {border-radius:50%;transform:scale(1.07)}
+    #work details[open] summary:hover i {transform:rotate(180deg) scale(1.07)}
+  }
+}
+/* The Lead site has an extra nav item: collapse before the links crowd. */
+@media(max-width:1060px){
+  header {min-height:62px;gap:10px;padding:7px 15px}
+  header nav {margin-left:auto}
+  header nav a:not(.outline) {display:none}
+  header .toggle {
+    display:grid;gap:5px;align-content:center;justify-items:center;
+    width:42px;height:42px;flex-shrink:0;
+    border:1px solid #d3def1;border-radius:50%;
+    background:linear-gradient(140deg,#fff,#edf2ff);
+    cursor:pointer;padding:0;
+  }
+  header .toggle span {width:19px;height:2px;background:#203f9d}
+  header nav.open {
+    display:flex;position:absolute;top:calc(100% + 8px);left:0;
+    width:100%;flex-direction:column;align-items:stretch;gap:0;
+    max-height:calc(100dvh - 100px);overflow:auto;
+    padding:14px;background:#f5f7fd;
+    border:1px solid #dbe3f2;border-radius:26px;
+    box-shadow:0 16px 35px #182c4826;
+  }
+  header nav.open a:not(.outline) {display:block;font-size:16px;padding:11px 13px;width:100%}
+  header nav.open .outline {align-self:start;margin:8px 0 0 6px}
+}
+@media(max-width:740px){
+  header {top:8px;margin-top:8px;width:92%;min-height:58px}
+  html {scroll-padding-top:88px}
+  #work details {border-radius:18px}
+  #work details[open] {border-radius:26px 26px 16px 16px}
+  #work summary {padding:20px 0}
+  .experiment,.experiment:nth-child(2) {border-radius:28px 28px 18px 28px}
+  .highlights article,.writing-note {padding:19px}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+  header {-webkit-backdrop-filter:none;backdrop-filter:none;background:#f8f9fd}
+}
+@media print {
+  header {position:static;box-shadow:none;background:white;-webkit-backdrop-filter:none;backdrop-filter:none}
+  body{background:white}
+  #work details,.highlights article,.writing-note{box-shadow:none;background:white}
+}
